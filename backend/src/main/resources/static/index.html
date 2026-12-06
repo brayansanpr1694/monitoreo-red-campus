@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulso Campus · Entiende el estado de tus servicios</title>
+  <meta name="description" content="Monitoreo de servicios con evidencia y una ruta de atención comprensible.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230b7269'/%3E%3Cpath d='M7 21h7l4-9 5 17 4-8h6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <aside class="sidebar">
+    <a class="brand" href="#resumen" aria-label="Pulso Campus inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M7 21h7l4-9 5 17 4-8h6"/></svg><span>Pulso<span class="brand-campus">Campus</span></span></a>
+    <div class="workspace"><span class="workspace-symbol">C</span><div><strong>Mi campus</strong><span id="workspace-mode">Entorno de demostración</span></div></div>
+    <span class="nav-label">ESPACIO DE TRABAJO</span>
+    <nav aria-label="Principal">
+      <button class="nav active" data-view="resumen"><span aria-hidden="true">◫</span> Resumen</button>
+      <button class="nav" data-view="servicios"><span aria-hidden="true">▤</span> Servicios</button>
+      <button class="nav" data-view="historial"><span aria-hidden="true">◷</span> Actividad</button>
+    </nav>
+    <div class="side-bottom"><div class="research"><span class="mini-label">PROYECTO DE INVESTIGACIÓN</span><p>De la señal técnica<br>a un primer paso claro.</p><span>Versión inicial · 0.1</span></div><button class="nav" id="help-button"><span aria-hidden="true">?</span> Cómo funciona</button><div class="profile"><span class="avatar">BS</span><div><strong>Brayan Santamaría</strong><span>Redes e infraestructura</span></div></div></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><div><span class="breadcrumb">Mi campus</span><span class="separator">/</span><strong id="view-label">Resumen</strong></div><div class="top-right"><span id="connection" class="connection">Conectando con la sonda</span><button class="icon-button" id="settings-button" aria-label="Configurar servicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button></div></header>
+    <main id="main" tabindex="-1">
+      <div id="demo-banner" class="demo-banner"><span class="demo-pill">DEMOSTRACIÓN</span><p>Explora el panel con datos simulados. No estás viendo una red real.</p><button id="demo-help">Entender la demo</button></div>
+      <section class="page-intro"><div><p class="eyebrow" id="eyebrow">ESTADO DE LOS SERVICIOS</p><h1 id="page-title">Tu campus, de un vistazo.</h1><p id="page-subtitle">Entiende qué ocurre y por dónde empezar.</p></div><div class="update-block"><span id="last-update">Esperando datos</span><button class="button light" id="refresh-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.2 8a7.5 7.5 0 0 1 12.5-3L20 8M4 16l2.3 3A7.5 7.5 0 0 0 19 16"/></svg>Actualizar</button></div></section>
+      <button id="scenario-toggle" class="text-button scenario-toggle" aria-expanded="false" aria-controls="scenario-bar">Probar otros escenarios</button>
+      <section class="scenario-bar" id="scenario-bar" hidden aria-label="Escenarios de demostración"><div><strong>Prueba una situación</strong><span>Cambia el escenario y observa cómo se explica.</span></div><div class="scenario-options"><button data-scenario="DNS">Nombres sin resolver</button><button data-scenario="LATENCY">Servicio lento</button><button data-scenario="PORTAL">Portal con error</button><button data-scenario="NORMAL">Todo funciona</button></div></section>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      <div id="loading" class="loading"><span class="loading-pulse"></span><p>Preparando una lectura de tu campus…</p></div>
+      <div id="content" hidden>
+        <section class="metrics" aria-label="Resumen del estado" id="metrics"></section>
+        <section id="view-resumen" class="view">
+          <div class="dashboard-grid"><div><div class="section-title"><div><h2>Lo que necesita tu atención</h2><p>Incidencias agrupadas para investigar con contexto.</p></div><span class="count-badge" id="incident-count">0</span></div><div id="incidents"></div><section class="approach"><span class="approach-icon" aria-hidden="true">✳</span><div><h3>Primero entiende. Después interviene.</h3><p>Pulso reúne señales y propone comprobaciones. La evidencia y los límites de cada hipótesis siempre están a la vista.</p></div></section></div><div><section class="panel"><div class="panel-head"><h2>Tus servicios</h2><span class="mini-label">ÚLTIMA LECTURA</span></div><div id="service-list"></div><button class="text-button panel-footer" id="all-services">Ver todos los servicios</button></section><section class="help-card"><span class="mini-label">UNA LECTURA MÁS CLARA</span><h3>¿Qué significa “en observación”?</h3><p>Una señal aislada todavía no es una incidencia. Esperamos tres comprobaciones para confirmarla.</p><button class="text-button" id="rules-button">Conocer las reglas</button></section></div></div>
+          <section class="activity-preview"><div class="section-title"><div><h2>Actividad reciente</h2><p>Qué cambió y cuándo se detectó.</p></div><button class="text-button" id="all-activity">Ver actividad</button></div><div id="recent-events" class="event-list"></div></section>
+        </section>
+        <section id="view-servicios" class="view" hidden><div class="section-title"><div><h2>Servicios observados</h2><p>Abre uno para ver sus tiempos y comprobaciones.</p></div><button class="button light" id="add-service">Configurar sondas</button></div><div id="services-grid" class="services-grid"></div></section>
+        <section id="view-historial" class="view" hidden><div class="history-layout"><section class="panel"><div class="panel-head"><h2>Registro de actividad</h2></div><div id="all-events" class="event-list padded"></div></section><section class="panel"><div class="panel-head"><h2>Incidencias anteriores</h2></div><div id="resolved-list" class="padded"></div></section></div></section>
+      </div>
+      <footer class="page-footer"><span>Pulso Campus · Monitoreo que se entiende</span><span id="data-origin">Datos simulados · Historial en memoria</span></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span class="mini-label">PULSO CAMPUS</span><button class="icon-button close-dialog" aria-label="Cerrar detalle">×</button></div><div id="detail-content"></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><span class="mini-label">ANTES DE EMPEZAR</span><button class="icon-button close-dialog" aria-label="Cerrar guía">×</button></div><h2 id="help-title">Una señal, con su contexto.</h2><p>El panel observa servicios y ayuda a investigar. No captura tráfico ni demuestra por sí solo la causa de un fallo.</p><div class="help-steps"><section><strong>Comprobamos</strong><p>Tres fallos consecutivos confirman una incidencia; dos lecturas correctas permiten recuperar el estado.</p></section><section><strong>Comparamos</strong><p>Con al menos cinco lecturas correctas, las demoras se comparan con una mediana y una desviación absoluta mediana del propio servicio.</p></section><section><strong>Explicamos</strong><p>Los errores de resolución en varios servicios se agrupan como patrón. La causa compartida sigue siendo una hipótesis.</p></section></div><div class="notice"><strong>Sobre la demostración</strong><p>Los escenarios precargan un historial sintético para explorar la interfaz. Cambiar de escenario reinicia esa demo; no representa una prueba realizada en un campus.</p></div><p class="muted">Las lecturas y la actividad se conservan en memoria. Reiniciar la aplicación borra el historial. No se estima el número de personas afectadas.</p></dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-top"><span class="mini-label">SONDAS HTTP</span><button class="icon-button close-dialog" aria-label="Cerrar configuración">×</button></div><h2 id="settings-title">Conecta un servicio que puedas observar.</h2><p>Esta versión lee las direcciones desde la configuración de Spring Boot. En modo LIVE solo consulta las URLs declaradas; no descubre equipos ni escanea la red.</p><pre><code>monitor.mode=LIVE
+monitor.targets[0].id=campus
+monitor.targets[0].name=Campus virtual
+monitor.targets[0].audience=Clases y actividades
+monitor.targets[0].url=https://tu-servicio/health</code></pre><p>Guarda estas propiedades y reinicia la aplicación. Usa un endpoint de salud autorizado que acepte HEAD. Una respuesta 2xx o 3xx se considera correcta; no se siguen redirecciones ni se verifica un inicio de sesión.</p><p class="muted">El servidor escucha solo en tu equipo. Antes de usarlo como servicio de un equipo de trabajo hacen falta autenticación, persistencia y una revisión de despliegue.</p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
